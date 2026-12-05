@@ -343,9 +343,12 @@
     .closing h2 { background: linear-gradient(110deg, #fff8e8, #e7c982, #fff8e8); background-size: 220% 100%; color: #fff8e8; -webkit-background-clip: text; background-clip: text; }
     .closing h2.visible { animation: closingTitleShine 5s ease-in-out 1s infinite; }
     .closing .signature {
-      display: inline-block; color: var(--gold-light); font-family: 'Great Vibes', 'Brush Script MT', cursive;
-      font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.35; margin-top: 22px;
-      clip-path: inset(0 100% 0 0); opacity: .4;
+      display: inline-block; position: relative; color: var(--gold-light);
+      font-family: 'Great Vibes', 'Brush Script MT', cursive;
+      font-size: clamp(2.15rem, 5.2vw, 2.8rem); line-height: 1.45; margin-top: 22px;
+      /* Keep the sign-off visible even if scroll-reveal JavaScript does not run. */
+      clip-path: none; opacity: 1; visibility: visible;
+      text-shadow: 0 0 8px rgba(232,211,155,.28), 0 2px 12px rgba(0,0,0,.18);
     }
     .closing .signature.write { animation: signatureWrite 2.1s steps(20,end) forwards; }
     .closing-credit { margin-top: 28px; font-size: .9rem; }
