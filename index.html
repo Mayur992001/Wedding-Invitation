@@ -145,11 +145,99 @@
     .venue-card h3 { color: var(--wine); font-size: 1.35rem; font-weight: 400; margin: 12px 0 8px; }
     .venue-card p { color: var(--muted); min-height: 48px; line-height: 1.65; margin: 0; font-size: .92rem; }
     .map-link { display: inline-flex; margin-top: 20px; text-decoration: none; color: var(--wine); border-bottom: 1px solid var(--gold); padding-bottom: 5px; font: 700 .72rem Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-    .family-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .family-card { padding: 28px; text-align: center; background: rgba(255,253,247,.82); border: 1px solid var(--line); }
-    .family-card .label { color: #9b7942; text-transform: uppercase; letter-spacing: .2em; font: 700 .66rem Arial, sans-serif; }
-    .family-card h3 { color: var(--wine); font-size: 1.4rem; font-weight: 400; margin: 12px 0; }
-    .family-card p { margin: 6px 0; color: var(--muted); line-height: 1.6; }
+    /* Royal family section: warm parchment, twin palace-arch cards and restrained gold detailing. */
+    .family-section {
+      position: relative; isolation: isolate; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(198,161,91,.15), transparent 34rem),
+        radial-gradient(circle at 5% 5%, rgba(255,255,255,.72), transparent 23rem),
+        linear-gradient(180deg, #f8f0df 0%, #fdf8ed 52%, #f3e8d5 100%);
+    }
+    .family-section::before, .family-section::after {
+      content: '✦'; position: absolute; z-index: -1; color: rgba(174,137,72,.18);
+      font-size: clamp(7rem, 18vw, 14rem); line-height: 1; pointer-events: none;
+      text-shadow: 0 0 28px rgba(198,161,91,.12);
+    }
+    .family-section::before { top: 7%; left: -3%; transform: rotate(-14deg); }
+    .family-section::after { right: -3%; bottom: 4%; transform: rotate(14deg); }
+    .family-section .section-heading { position: relative; margin-bottom: 46px; }
+    .family-section .section-heading h2 {
+      color: var(--wine); font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 5.7vw, 4rem); letter-spacing: .025em;
+    }
+    .family-heading-note {
+      margin: 13px auto 0; color: #8a6b3d; font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.05rem, 2vw, 1.3rem); font-style: italic; letter-spacing: .035em;
+    }
+    .family-grid {
+      position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch; gap: clamp(22px, 4vw, 56px); max-width: 1000px; margin: 0 auto;
+    }
+    .family-bridge {
+      position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%;
+      color: #8d682f; background: #fbf4e5; border: 1px solid rgba(174,137,72,.7);
+      box-shadow: 0 0 0 7px rgba(251,246,234,.78), 0 8px 22px rgba(75,20,32,.12);
+      font-size: 1.15rem;
+    }
+    .family-card {
+      position: relative; min-width: 0; overflow: hidden; isolation: isolate;
+      padding: 42px 28px 31px; text-align: center;
+      background: linear-gradient(150deg, rgba(255,255,255,.94), rgba(250,243,228,.96));
+      border: 1px solid rgba(174,137,72,.72);
+      border-radius: 170px 170px 8px 8px / 105px 105px 8px 8px;
+      box-shadow: 0 18px 42px rgba(66,31,27,.09), inset 0 0 32px rgba(198,161,91,.055);
+      opacity: 0; will-change: transform, opacity;
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2,.75,.2,1), box-shadow .4s ease, border-color .4s ease;
+    }
+    .family-card::before {
+      content: ''; position: absolute; z-index: -1; inset: 8px;
+      border: 1px solid rgba(198,161,91,.38); border-radius: 162px 162px 4px 4px / 99px 99px 4px 4px;
+      pointer-events: none;
+    }
+    .family-card::after {
+      content: ''; position: absolute; z-index: 0; top: -30%; bottom: -30%; left: -85%; width: 36%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), rgba(232,211,155,.24), transparent);
+      transform: skewX(-20deg); pointer-events: none;
+    }
+    .family-card:nth-child(1) { transform: translateX(-62px) scale(.96); }
+    .family-card:last-child { transform: translateX(62px) scale(.96); }
+    .family-card.visible { opacity: 1; transform: translateX(0) scale(1); }
+    .family-card.visible::after { animation: familyCardSweep 1.45s ease .85s both; }
+    .family-card:hover { transform: translateY(-7px); box-shadow: 0 24px 48px rgba(66,31,27,.14), inset 0 0 32px rgba(198,161,91,.08); border-color: #b78b44; }
+    .family-crown {
+      display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 15px;
+      color: #9b7134; border: 1px solid rgba(174,137,72,.62); border-radius: 50%;
+      background: radial-gradient(circle, #fff9e9, #eee0c2); box-shadow: 0 5px 16px rgba(174,137,72,.16);
+      font-size: 1.55rem; opacity: 0;
+    }
+    .family-label {
+      display: inline-block; padding: 7px 15px; color: #8b682f; text-transform: uppercase;
+      letter-spacing: .2em; font: 700 .65rem Arial, sans-serif;
+      border-top: 1px solid rgba(174,137,72,.5); border-bottom: 1px solid rgba(174,137,72,.5);
+      opacity: 0;
+    }
+    .family-card h3 {
+      color: var(--wine); font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.12; font-weight: 600;
+      margin: 17px 0 12px; letter-spacing: .015em; opacity: 0;
+    }
+    .family-divider { width: 74px; height: 1px; margin: 0 auto 16px; background: linear-gradient(90deg, transparent, #bd9653, transparent); transform: scaleX(0); transform-origin: center; }
+    .family-parents { opacity: 0; }
+    .family-parents p { margin: 7px 0; color: #71575a; line-height: 1.55; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.12rem, 2vw, 1.32rem); }
+    .family-location {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 21px; padding: 8px 17px;
+      color: #805d2c; background: rgba(198,161,91,.12); border: 1px solid rgba(174,137,72,.43);
+      border-radius: 999px; font: 700 .66rem Arial, sans-serif; letter-spacing: .16em;
+      opacity: 0; transform: translateY(10px);
+    }
+    .family-location::before { content: '⌖'; font-size: .95rem; }
+    .family-card.visible .family-crown { animation: familyCrownIn .7s ease .18s both, familyCrownFloat 4s ease-in-out 1s infinite; }
+    .family-card.visible .family-label { animation: familyTextIn .62s ease .38s both; }
+    .family-card.visible h3 { animation: familyTextIn .72s cubic-bezier(.2,.75,.2,1) .58s both; }
+    .family-card.visible .family-divider { animation: familyDividerIn .65s ease .8s both; }
+    .family-card.visible .family-parents { animation: familyTextIn .7s ease 1s both; }
+    .family-card.visible .family-location { animation: familyLocationIn .65s ease 1.25s both; }
     .closing { padding: 85px 20px 65px; text-align: center; color: #fff7e7; background: var(--wine-deep); }
     .closing .small { color: var(--gold-light); font: 700 .68rem Arial, sans-serif; letter-spacing: .27em; text-transform: uppercase; }
     .closing h2 { margin: 14px 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.55rem, 6.2vw, 4.25rem); font-weight: 600; letter-spacing: .025em; line-height: 1.12; }
@@ -300,6 +388,12 @@
     @keyframes closingTitleShine { 0%, 25% { background-position: 100% 0; } 70%, 100% { background-position: 0 0; } }
     @keyframes signatureWrite { 0% { clip-path: inset(0 100% 0 0); opacity: .35; } 100% { clip-path: inset(0 0 0 0); opacity: 1; } }
     @keyframes confettiFall { 0% { transform: translate3d(0,-15px,0) rotate(0); opacity: 0; } 10% { opacity: .82; } 80% { opacity: .8; } 100% { transform: translate3d(var(--drift),720px,0) rotate(var(--spin)); opacity: 0; } }
+    @keyframes familyTextIn { from { opacity: 0; transform: translateY(13px); filter: blur(3px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    @keyframes familyCrownIn { from { opacity: 0; transform: scale(.55) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes familyCrownFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+    @keyframes familyDividerIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes familyLocationIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes familyCardSweep { from { left: -85%; } to { left: 145%; } }
 
     .fade-up { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
@@ -310,7 +404,11 @@
     .event-grid .event-card:nth-child(4) { transition-delay: .40s; }
     .venue-grid .venue-card:nth-child(2) { transition-delay: .12s; }
     .venue-grid .venue-card:nth-child(3) { transition-delay: .24s; }
-    .family-grid .family-card:nth-child(2) { transition-delay: .15s; }
+    .family-grid .family-card:last-child { transition-delay: .15s; }
+    .family-grid .family-card.fade-up { opacity: 0; transform: translateX(-62px) scale(.96); }
+    .family-grid .family-card.fade-up:last-child { transform: translateX(62px) scale(.96); }
+    .family-grid .family-card.fade-up.visible { opacity: 1; transform: translateX(0) scale(1); }
+    .family-grid .family-card.fade-up.visible:hover { transform: translateY(-7px) scale(1); }
 
     @media (max-width: 700px) {
       .topbar-inner { gap: 14px; padding: 9px 13px; }
@@ -337,6 +435,19 @@
       .event-card:hover { transform: none; }
       .event-card:hover .event-image { transform: scale(1); }
       .venue-card:hover, .family-card:hover { transform: none; }
+      .family-section { padding-top: 72px; padding-bottom: 72px; }
+      .family-section .section-heading { margin-bottom: 34px; }
+      .family-grid { gap: 24px; max-width: 430px; }
+      .family-card { padding: 37px 20px 27px; border-radius: 150px 150px 8px 8px / 92px 92px 8px 8px; }
+      .family-card::before { border-radius: 142px 142px 4px 4px / 86px 86px 4px 4px; }
+      .family-grid .family-card.fade-up:first-child, .family-grid .family-card.fade-up:last-child { transform: translateY(26px) scale(.97); }
+      .family-grid .family-card.fade-up.visible { transform: translateY(0) scale(1); }
+      .family-grid .family-card.fade-up.visible:hover { transform: translateY(0) scale(1); }
+      .family-bridge { position: relative; left: auto; top: auto; transform: none; width: 38px; height: 38px; margin: -1px auto; order: 0; }
+      .family-card:first-child { order: -1; }
+      .family-card:last-child { order: 1; }
+      .family-card:hover { transform: none; }
+      .family-heading-note { max-width: 280px; line-height: 1.35; }
       .countdown-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -350,6 +461,172 @@
       .count-box strong.flip { animation: none; }
       .frame-shimmer::after, .count-box::after { animation: none; }
     }
+
+
+    /* --- Royal countdown upgrade: selected options 1, 3, 5 and 6 --- */
+    .countdown-section { isolation: isolate; }
+    .countdown-atmosphere {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    }
+    .countdown-heart-glow {
+      position: absolute; z-index: 0; left: 50%; top: 49%; transform: translate(-50%, -50%);
+      color: rgba(232,211,155,.055); font: 400 clamp(16rem, 38vw, 30rem)/1 Georgia, serif;
+      text-shadow: 0 0 55px rgba(232,211,155,.11); pointer-events: none;
+      animation: countdownHeartBreath 5.5s ease-in-out infinite;
+    }
+    .countdown-sparkle, .countdown-petal {
+      position: absolute; left: var(--x); bottom: -24px; pointer-events: none;
+      opacity: 0; will-change: transform, opacity;
+    }
+    .countdown-sparkle {
+      width: var(--size); height: var(--size); border-radius: 50%;
+      background: #f8e7b5; box-shadow: 0 0 7px 2px rgba(232,211,155,.52), 0 0 17px rgba(232,211,155,.28);
+      animation: countdownSparkleFloat var(--duration) linear var(--delay) infinite;
+    }
+    .countdown-petal {
+      width: calc(var(--size) * .85); height: calc(var(--size) * 1.45);
+      border-radius: 90% 0 90% 0; background: linear-gradient(145deg, #f8e9ca, #b77b71);
+      box-shadow: 0 0 10px rgba(243,210,185,.13);
+      animation: countdownPetalFloat var(--duration) ease-in-out var(--delay) infinite;
+    }
+    .countdown-section .section-heading { margin-bottom: 25px; }
+    .countdown-tagline {
+      margin: -2px auto 25px; text-align: center; color: #f3dfb2;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: normal; font-weight: 600;
+      font-size: clamp(.98rem, 1.8vw, 1.2rem); line-height: 1.45; letter-spacing: .055em;
+      color: #ead6aa; text-shadow: 0 1px 8px rgba(232,211,155,.12);
+    }
+    .countdown-tagline.fade-up.visible { animation: countdownTaglineReveal 1.35s cubic-bezier(.2,.75,.2,1) both; }
+    .countdown-grid {
+      position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px; max-width: 780px; margin: 0 auto; padding: 16px;
+      border: 1px solid rgba(232,211,155,.58); border-radius: 4px;
+      background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      box-shadow: 0 20px 50px rgba(0,0,0,.23), inset 0 0 28px rgba(232,211,155,.035);
+      backdrop-filter: blur(8px);
+    }
+    .countdown-grid::before {
+      content: ''; position: absolute; inset: 5px; border: 1px solid rgba(232,211,155,.19);
+      pointer-events: none;
+    }
+    .countdown-grid::after {
+      content: ''; position: absolute; top: -1px; bottom: -1px; left: -42%; width: 25%;
+      background: linear-gradient(90deg, transparent, rgba(255,245,211,.19), transparent);
+      transform: skewX(-22deg); pointer-events: none; animation: countdownFrameSweep 7s ease-in-out infinite;
+    }
+    .count-box {
+      min-width: 0; position: relative; isolation: isolate; overflow: hidden;
+      padding: 27px 10px 23px; border: 1px solid rgba(232,211,155,.5); border-radius: 3px;
+      background: linear-gradient(155deg, rgba(255,250,230,.13), rgba(126,77,56,.09) 48%, rgba(30,8,14,.21));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 8px 20px rgba(0,0,0,.13);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+    .count-box::before {
+      content: ''; position: absolute; inset: 6px; z-index: -1;
+      border: 1px solid rgba(232,211,155,.17); pointer-events: none;
+    }
+    .count-box::after {
+      content: ''; position: absolute; top: -35%; bottom: -35%; left: -75%; width: 48%; z-index: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,239,190,.25), rgba(255,255,255,.1), transparent);
+      transform: skewX(-22deg); animation: countSweep 6.5s ease-in-out infinite; pointer-events: none;
+    }
+    .count-box:nth-child(2)::after { animation-delay: .8s; }
+    .count-box:nth-child(3)::after { animation-delay: 1.6s; }
+    .count-box:nth-child(4)::after { animation-delay: 2.4s; }
+    .count-box strong {
+      position: relative; z-index: 1; color: #f4dfa9;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 4.35rem); line-height: 1; font-weight: 600;
+      font-variant-numeric: tabular-nums; text-shadow: 0 3px 15px rgba(232,211,155,.19);
+    }
+    .count-box span {
+      position: relative; z-index: 1; display: block; margin-top: 12px;
+      color: rgba(255,247,231,.88); font: 700 .65rem Arial, sans-serif;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    .count-box strong.flip { animation: numberFlip .48s cubic-bezier(.2,.7,.25,1); transform-origin: 50% 55%; }
+    .countdown-grid.visible .count-box { animation: countdownCardRise .8s cubic-bezier(.2,.75,.2,1) both; }
+    .countdown-grid.visible .count-box:nth-child(1) { animation-delay: .06s; }
+    .countdown-grid.visible .count-box:nth-child(2) { animation-delay: .18s; }
+    .countdown-grid.visible .count-box:nth-child(3) { animation-delay: .30s; }
+    .countdown-grid.visible .count-box:nth-child(4) { animation-delay: .42s; }
+    .count-box:hover { transform: translateY(-5px); border-color: rgba(255,232,177,.88); box-shadow: 0 14px 28px rgba(0,0,0,.2), 0 0 18px rgba(232,211,155,.13); }
+    .date-highlight {
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      width: min(610px, 100%); margin: 32px auto 0; padding: 25px 22px 24px;
+      text-align: center; border: 1px solid rgba(232,211,155,.65); outline: 1px solid rgba(232,211,155,.18); outline-offset: 5px;
+      background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+      box-shadow: 0 16px 38px rgba(0,0,0,.16), inset 0 0 25px rgba(232,211,155,.035);
+      overflow: hidden;
+    }
+    .date-highlight::before, .date-highlight::after {
+      content: '✦'; position: absolute; color: var(--gold-light); font-size: 1rem;
+      top: 50%; transform: translateY(-50%); opacity: .8;
+    }
+    .date-highlight::before { left: 13px; }
+    .date-highlight::after { right: 13px; }
+    .date-highlight-kicker { color: var(--gold-light); font: 700 .62rem Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    .date-highlight-main {
+      margin-top: 3px; color: #fff5d9; font: 500 clamp(2rem, 5vw, 3rem)/1.15 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: .035em; text-shadow: 0 0 16px rgba(232,211,155,.12);
+    }
+    .date-highlight-day { color: var(--gold-light); font: 600 .8rem Arial, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+    .date-highlight-place { margin-top: 7px; color: rgba(255,247,231,.88); font: 600 .72rem Arial, sans-serif; letter-spacing: .22em; }
+    .date-highlight-note { margin-top: 9px; color: rgba(255,247,231,.72); font: italic 1rem 'Cormorant Garamond', Georgia, serif; letter-spacing: .04em; }
+    .date-highlight.fade-up.visible { animation: dateFrameReveal .95s cubic-bezier(.2,.75,.2,1) both; }
+    .count-caption { margin: 25px 0 0; color: rgba(255,247,231,.73); font: 600 .7rem Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    @keyframes countdownHeartBreath { 0%,100% { opacity: .45; filter: blur(1px); } 50% { opacity: .9; filter: blur(3px); } }
+    @keyframes countdownSparkleFloat { 0% { transform: translate3d(0,0,0) scale(.55); opacity: 0; } 12% { opacity: .72; } 78% { opacity: .46; } 100% { transform: translate3d(var(--drift),-720px,0) scale(1.3); opacity: 0; } }
+    @keyframes countdownPetalFloat { 0% { transform: translate3d(0,0,0) rotate(0); opacity: 0; } 12% { opacity: .42; } 70% { opacity: .34; } 100% { transform: translate3d(var(--drift),-760px,0) rotate(var(--spin)); opacity: 0; } }
+    @keyframes countdownTaglineReveal { from { opacity: 0; transform: translateY(19px) scale(.97); filter: blur(4px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+    @keyframes countdownCardRise { from { opacity: 0; transform: translateY(23px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes countdownFrameSweep { 0%, 20% { left: -42%; } 65%, 100% { left: 125%; } }
+    @keyframes dateFrameReveal { from { opacity: 0; transform: translateY(20px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    @media (max-width: 700px) {
+      .countdown-section { padding-left: 12px; padding-right: 12px; }
+      /* Keep all four countdown units on ONE horizontal row on every screen. */
+      .countdown-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        grid-auto-flow: column;
+        width: 100%;
+        max-width: 780px;
+        gap: 7px;
+        padding: 9px;
+      }
+      .countdown-grid > .count-box {
+        min-width: 0;
+        width: 100%;
+        padding: 18px 3px 15px;
+      }
+      .count-box strong {
+        display: block;
+        white-space: nowrap;
+        font-size: clamp(1.55rem, 6.8vw, 2.8rem);
+        line-height: 1;
+      }
+      .count-box span {
+        white-space: nowrap;
+        margin-top: 8px;
+        font-size: clamp(.42rem, 1.55vw, .62rem);
+        letter-spacing: .045em;
+      }
+      .countdown-tagline { margin-bottom: 21px; font-size: clamp(.9rem, 3.5vw, 1.05rem); line-height: 1.4; letter-spacing: .04em; }
+      .date-highlight { margin-top: 27px; padding: 23px 20px; }
+      .date-highlight-main { font-size: clamp(2rem, 8vw, 2.55rem); }
+      .date-highlight-kicker { letter-spacing: .15em; }
+      .date-highlight-note { font-size: .95rem; }
+    }
+    @media (max-width: 360px) {
+      .countdown-section { padding-left: 9px; padding-right: 9px; }
+      .countdown-grid { gap: 5px; padding: 7px; }
+      .countdown-grid > .count-box { padding: 15px 2px 13px; }
+      .count-box strong { font-size: clamp(1.3rem, 6.7vw, 1.55rem); }
+      .count-box span { font-size: .39rem; letter-spacing: .025em; }
+    }
+
   </style>
 </head>
 <body>
@@ -395,21 +672,30 @@
       </div>
     </section>
 
-    <section class="section countdown-section">
+    <section class="section countdown-section" id="countdown">
+      <div class="countdown-atmosphere" id="countdownAtmosphere" aria-hidden="true"></div>
+      <div class="countdown-heart-glow" aria-hidden="true">♥</div>
       <div class="section-inner">
         <div class="section-heading fade-up">
           <span class="small">Save the date</span>
           <h2>A Countdown to Forever</h2>
           <div class="ornament">✦</div>
         </div>
-        <p class="countdown-intro fade-up">20 February 2027 <span aria-hidden="true">·</span> Our Wedding Day</p>
+        <p class="countdown-tagline fade-up">Two Hearts, One Beautiful Beginning...</p>
         <div class="countdown-grid fade-up" aria-label="Countdown to the wedding">
           <div class="count-box"><strong id="days">---</strong><span>Days</span></div>
           <div class="count-box"><strong id="hours">--</strong><span>Hours</span></div>
           <div class="count-box"><strong id="minutes">--</strong><span>Minutes</span></div>
           <div class="count-box"><strong id="seconds">--</strong><span>Seconds</span></div>
         </div>
-        <p class="count-caption fade-up">20 February 2027 · Saturday · 8:00 AM onwards</p>
+        <div class="date-highlight fade-up">
+          <span class="date-highlight-kicker">✦ Save Our Special Date ✦</span>
+          <strong class="date-highlight-main">20 February 2027</strong>
+          <span class="date-highlight-day">Saturday</span>
+          <span class="date-highlight-place">BAVLA &amp; CHIYDA</span>
+          <span class="date-highlight-note">Celebrations Begin 19 February 2027</span>
+        </div>
+        <p class="count-caption fade-up">Wedding Day · Saturday · 20 February 2027</p>
       </div>
     </section>
 
@@ -491,28 +777,38 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section family-section" id="families">
       <div class="section-inner">
         <div class="section-heading fade-up">
           <span class="small">With blessings from our families</span>
           <h2>Our Families</h2>
           <div class="ornament">✦</div>
+          <p class="family-heading-note">Two Families, One Beautiful Celebration</p>
         </div>
         <div class="family-grid">
-          <div class="family-card fade-up">
-            <span class="label">Groom's Family</span>
+          <article class="family-card fade-up">
+            <span class="family-crown" aria-hidden="true">♛</span>
+            <span class="family-label">Groom's Family</span>
             <h3>Mayur Prajapati</h3>
-            <p>Shri Vajubhai Prajapati</p>
-            <p>Smt. Ranjanben Prajapati</p>
-            <p><em>Bavla</em></p>
-          </div>
-          <div class="family-card fade-up">
-            <span class="label">Bride's Family</span>
+            <div class="family-divider" aria-hidden="true"></div>
+            <div class="family-parents">
+              <p>Shri Vajubhai Prajapati</p>
+              <p>Smt. Ranjanben Prajapati</p>
+            </div>
+            <span class="family-location">BAVLA</span>
+          </article>
+          <div class="family-bridge" aria-hidden="true">✦</div>
+          <article class="family-card fade-up">
+            <span class="family-crown" aria-hidden="true">♛</span>
+            <span class="family-label">Bride's Family</span>
             <h3>Gayatri Prajapati</h3>
-            <p>Shri Jagdishbhai Prajapati</p>
-            <p>Smt. Vinuben Prajapati</p>
-            <p><em>Chiyada</em></p>
-          </div>
+            <div class="family-divider" aria-hidden="true"></div>
+            <div class="family-parents">
+              <p>Shri Jagdishbhai Prajapati</p>
+              <p>Smt. Vinuben Prajapati</p>
+            </div>
+            <span class="family-location">CHIYDA</span>
+          </article>
         </div>
       </div>
     </section>
@@ -602,6 +898,24 @@
       }
     }
     addGoldDust(document.getElementById('heroParticles'), 30);
+
+    // Romantic gold sparkles and soft rose petals for the countdown section.
+    function addCountdownAtmosphere(container, amount) {
+      if (!container) return;
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement('span');
+        const isPetal = i % 5 === 0;
+        piece.className = isPetal ? 'countdown-petal' : 'countdown-sparkle';
+        piece.style.setProperty('--x', `${Math.random() * 100}%`);
+        piece.style.setProperty('--size', `${isPetal ? 7 + Math.random() * 6 : 2 + Math.random() * 3}px`);
+        piece.style.setProperty('--duration', `${11 + Math.random() * 11}s`);
+        piece.style.setProperty('--delay', `${-Math.random() * 18}s`);
+        piece.style.setProperty('--drift', `${-55 + Math.random() * 110}px`);
+        piece.style.setProperty('--spin', `${120 + Math.random() * 420}deg`);
+        container.appendChild(piece);
+      }
+    }
+    addCountdownAtmosphere(document.getElementById('countdownAtmosphere'), 28);
 
     // Gold confetti and soft petal-like shapes appear around the closing invitation.
     function addClosingConfetti(container, amount) {
