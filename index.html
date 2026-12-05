@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4b1420" />
+  <meta name="description" content="Royal wedding invitation of Mayur and Gayatri, 19–20 February 2027." />
+  <title>Mayur & Gayatri | Royal Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #4b1420;
+      --wine-deep: #2e0b13;
+      --wine-soft: #6a2633;
+      --gold: #c6a15b;
+      --gold-light: #e8d39b;
+      --ivory: #fbf6ea;
+      --paper: #fffdf7;
+      --ink: #44252a;
+      --muted: #81676a;
+      --line: rgba(174, 137, 72, .42);
+      --shadow: 0 22px 55px rgba(47, 13, 22, .15);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(198,161,91,.12), transparent 25rem),
+        radial-gradient(circle at 92% 28%, rgba(106,38,51,.08), transparent 28rem),
+        var(--ivory);
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .topbar {
+      position: absolute; inset: 0 0 auto; z-index: 5;
+      display: flex; justify-content: center; padding: 18px 16px;
+    }
+    .topbar-inner {
+      width: min(1080px, 100%); display: flex; justify-content: center; gap: 26px;
+      padding: 10px 18px; border: 1px solid rgba(232,211,155,.35);
+      border-radius: 999px; background: rgba(46,11,19,.56); backdrop-filter: blur(10px);
+    }
+    .topbar a { color: #f8eac7; text-decoration: none; font-size: .77rem; letter-spacing: .15em; text-transform: uppercase; }
+    .topbar a:hover { color: white; }
+    .hero {
+      min-height: 760px; height: min(900px, 100svh); position: relative; overflow: hidden;
+      display: grid; place-items: center; text-align: center; color: #fff8e9;
+      padding: 105px 20px 75px;
+      background:
+        radial-gradient(ellipse at center 40%, rgba(125,53,61,.88) 0%, rgba(75,20,32,.96) 48%, rgba(46,11,19,1) 100%);
+    }
+    .hero::before, .hero::after {
+      content: ''; position: absolute; pointer-events: none; width: min(46vw, 560px); aspect-ratio: 1;
+      border: 1px solid rgba(232,211,155,.32); border-radius: 50%;
+      box-shadow: 0 0 0 14px rgba(232,211,155,.035), 0 0 0 28px rgba(232,211,155,.025), inset 0 0 0 14px rgba(232,211,155,.035);
+    }
+    .hero::before { left: -26%; top: 12%; }
+    .hero::after { right: -26%; bottom: 0; }
+    .hero-frame {
+      position: relative; z-index: 1; width: min(780px, 100%); padding: 44px 24px 40px;
+      border: 1px solid rgba(232,211,155,.65); outline: 1px solid rgba(232,211,155,.23); outline-offset: 9px;
+    }
+    .hero-frame::before, .hero-frame::after { content: '✦'; position: absolute; color: var(--gold-light); font-size: 23px; }
+    .hero-frame::before { top: -13px; left: calc(50% - 10px); }
+    .hero-frame::after { bottom: -13px; left: calc(50% - 10px); }
+    .ganesh { color: var(--gold-light); font-family: "Noto Serif Devanagari", "Nirmala UI", "Mangal", serif; font-size: 1.15rem; letter-spacing: .06em; margin: 0 0 30px; }
+    .eyebrow { color: var(--gold-light); letter-spacing: .32em; text-transform: uppercase; font-size: .72rem; margin: 0 0 22px; }
+    .names { margin: 0; font-family: 'Great Vibes', 'Brush Script MT', cursive; font-weight: 400; line-height: .98; font-size: clamp(5rem, 12vw, 8rem); color: #fff9eb; text-shadow: 0 5px 24px rgba(0,0,0,.22); }
+    .amp { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: .42em; line-height: 1.45; color: var(--gold-light); font-style: italic; letter-spacing: .08em; }
+    .hero-date { margin: 30px 0 8px; color: var(--gold-light); letter-spacing: .18em; font-size: 1.1rem; }
+    .hero-place { margin: 0; color: rgba(255,248,233,.78); font-size: .95rem; letter-spacing: .12em; }
+    .hero-note { margin: 34px auto 0; max-width: 510px; color: #f4e8d4; font-size: 1.05rem; line-height: 1.8; }
+    .gold-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 28px; padding: 14px 25px; border-radius: 999px; text-decoration: none;
+      color: var(--wine-deep); background: linear-gradient(135deg, #f2dfa9, #c39b52);
+      border: 1px solid rgba(255,248,220,.72); font: 600 .76rem Arial, sans-serif;
+      letter-spacing: .15em; text-transform: uppercase; box-shadow: 0 8px 25px rgba(0,0,0,.18); transition: transform .25s, box-shadow .25s;
+    }
+    .gold-button:hover { transform: translateY(-3px); box-shadow: 0 13px 30px rgba(0,0,0,.25); }
+    .section { padding: 90px 20px; }
+    .section-inner { width: min(1050px, 100%); margin: 0 auto; }
+    .section-heading { text-align: center; margin-bottom: 42px; }
+    .section-heading .small { color: #9b7942; letter-spacing: .28em; text-transform: uppercase; font: 700 .68rem Arial, sans-serif; }
+    .section-heading h2 { margin: 12px 0 12px; font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 400; color: var(--wine); }
+    .ornament { display: flex; align-items: center; gap: 13px; justify-content: center; color: var(--gold); }
+    .ornament::before, .ornament::after { content: ''; width: 65px; height: 1px; background: var(--line); }
+    .intro-card {
+      max-width: 800px; margin: 0 auto; text-align: center; padding: 35px 35px 38px;
+      background: rgba(255,253,247,.8); border: 1px solid var(--line); box-shadow: var(--shadow); position: relative;
+    }
+    .intro-card::before, .intro-card::after { content: '❧'; position: absolute; color: var(--gold); font-size: 2rem; }
+    .intro-card::before { top: 10px; left: 16px; transform: rotate(-25deg); }
+    .intro-card::after { bottom: 5px; right: 16px; transform: rotate(155deg); }
+    .intro-card p { margin: 0; font-size: 1.15rem; line-height: 2; }
+    .countdown-section { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #71313b 0%, var(--wine) 48%, var(--wine-deep) 100%); color: #fff7e7; }
+    .countdown-section::before, .countdown-section::after { content: ''; position: absolute; width: 390px; aspect-ratio: 1; border: 1px solid rgba(232,211,155,.18); border-radius: 50%; pointer-events: none; }
+    .countdown-section::before { top: -245px; left: -150px; box-shadow: 0 0 0 18px rgba(232,211,155,.025), 0 0 0 38px rgba(232,211,155,.02); }
+    .countdown-section::after { bottom: -275px; right: -150px; box-shadow: 0 0 0 18px rgba(232,211,155,.025), 0 0 0 38px rgba(232,211,155,.02); }
+    .countdown-section .section-inner { position: relative; z-index: 1; }
+    .countdown-section .section-heading { margin-bottom: 34px; }
+    .countdown-section .section-heading h2 { color: #fff7e7; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.7rem, 6vw, 4.3rem); letter-spacing: .015em; }
+    .countdown-section .section-heading .small { color: var(--gold-light); }
+    .countdown-intro { margin: -18px 0 30px; text-align: center; color: rgba(255,247,231,.78); font: 500 .78rem Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 760px; margin: 0 auto; padding: 12px; border: 1px solid rgba(232,211,155,.48); background: rgba(255,255,255,.055); box-shadow: 0 18px 45px rgba(0,0,0,.18); backdrop-filter: blur(7px); }
+    .count-box { position: relative; text-align: center; padding: 25px 10px 22px; border: 1px solid rgba(232,211,155,.26); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025)); }
+    .count-box strong { display: block; color: var(--gold-light); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.7rem, 7vw, 4.2rem); line-height: 1; font-weight: 500; }
+    .count-box span { display: block; margin-top: 10px; color: rgba(255,247,231,.8); font: .66rem Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    .count-caption { text-align: center; margin: 27px 0 0; color: var(--gold-light); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; letter-spacing: .06em; }
+    .events { background: transparent; }
+    .day-label { display: flex; align-items: center; gap: 18px; margin: 0 0 26px; }
+    .day-label .date { min-width: 86px; text-align: center; padding: 13px 10px; color: var(--gold-light); background: var(--wine); }
+    .day-label .date strong { display: block; font-size: 2rem; font-weight: 400; line-height: 1; }
+    .day-label .date span { display: block; margin-top: 5px; font: .62rem Arial, sans-serif; letter-spacing: .16em; }
+    .day-label h3 { margin: 0; color: var(--wine); font-size: 1.7rem; font-weight: 400; }
+    .day-label p { margin: 5px 0 0; color: var(--muted); font: .72rem Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+    .event-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; margin-bottom: 62px; }
+    .event-card {
+      display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 17px; padding: 20px;
+      background: var(--paper); border: 1px solid var(--line); box-shadow: 0 9px 25px rgba(47,13,22,.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .event-card:hover { transform: translateY(-4px); box-shadow: 0 15px 32px rgba(47,13,22,.11); }
+    .event-image { display: block; flex: 0 0 112px; width: 112px; height: 112px; object-fit: contain; object-position: center; border: 3px solid #f3e6c8; border-radius: 50%; outline: 1px solid rgba(174,137,72,.45); box-shadow: 0 6px 16px rgba(47,13,22,.12); background: #4b1420; }
+    .event-image-fallback { width: 112px; height: 112px; flex: 0 0 112px; display: grid; place-items: center; padding: 8px; border-radius: 50%; text-align: center; color: #f8eac7; background: var(--wine); border: 3px solid #f3e6c8; font: 600 .72rem Arial, sans-serif; }
+    .event-card h4 { margin: 1px 0 7px; color: var(--wine); font-size: 1.27rem; font-weight: 400; }
+    .event-time { margin: 0 0 7px; color: #9b7942; font: 700 .75rem Arial, sans-serif; letter-spacing: .08em; }
+    .event-location { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .venue-section { background: #f1e8d7; }
+    .venue-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .venue-card { padding: 28px; background: var(--paper); border: 1px solid var(--line); text-align: center; }
+    .venue-symbol { color: var(--gold); font-size: 2rem; }
+    .venue-card h3 { color: var(--wine); font-size: 1.35rem; font-weight: 400; margin: 12px 0 8px; }
+    .venue-card p { color: var(--muted); min-height: 48px; line-height: 1.65; margin: 0; font-size: .92rem; }
+    .map-link { display: inline-flex; margin-top: 20px; text-decoration: none; color: var(--wine); border-bottom: 1px solid var(--gold); padding-bottom: 5px; font: 700 .72rem Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .family-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .family-card { padding: 28px; text-align: center; background: rgba(255,253,247,.82); border: 1px solid var(--line); }
+    .family-card .label { color: #9b7942; text-transform: uppercase; letter-spacing: .2em; font: 700 .66rem Arial, sans-serif; }
+    .family-card h3 { color: var(--wine); font-size: 1.4rem; font-weight: 400; margin: 12px 0; }
+    .family-card p { margin: 6px 0; color: var(--muted); line-height: 1.6; }
+    .closing { padding: 85px 20px 65px; text-align: center; color: #fff7e7; background: var(--wine-deep); }
+    .closing .small { color: var(--gold-light); font: 700 .68rem Arial, sans-serif; letter-spacing: .27em; text-transform: uppercase; }
+    .closing h2 { margin: 14px 0; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 400; }
+    .closing p { max-width: 620px; margin: 0 auto; color: rgba(255,247,231,.82); line-height: 1.9; font-size: 1.08rem; }
+    .closing .signature { margin-top: 28px; color: var(--gold-light); font-size: 1.7rem; }
+    .contact-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .outline-button { display: inline-block; padding: 12px 20px; border: 1px solid rgba(232,211,155,.65); border-radius: 999px; color: #fff5df; text-decoration: none; font: 700 .7rem Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .outline-button:hover { background: rgba(232,211,155,.12); }
+    footer { padding: 20px; background: #21080e; color: rgba(255,247,231,.55); text-align: center; font: .68rem Arial, sans-serif; letter-spacing: .13em; }
+    .fade-up { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 700px) {
+      .topbar-inner { gap: 14px; padding: 9px 13px; }
+      .topbar a { font-size: .61rem; letter-spacing: .09em; }
+      .hero { min-height: 720px; }
+      .names { font-size: clamp(4.4rem, 17vw, 6.2rem); }
+      .hero-frame { padding: 38px 15px; }
+      .ganesh { font-size: 1rem; }
+      .hero-note { font-size: .98rem; }
+      .section { padding: 68px 17px; }
+      .event-grid, .venue-grid, .family-grid { grid-template-columns: 1fr; }
+      .event-card { grid-template-columns: 94px 1fr; gap: 14px; padding: 15px; }
+      .event-image { flex-basis: 94px; width: 94px; height: 94px; }
+      .event-image-fallback { flex-basis: 94px; width: 94px; height: 94px; font-size: .63rem; }
+      .countdown-grid { gap: 8px; }
+      .count-box { padding: 17px 5px; }
+      .count-box span { font-size: .56rem; letter-spacing: .1em; }
+      .intro-card { padding: 32px 22px; }
+      .intro-card p { font-size: 1.02rem; }
+      .day-label h3 { font-size: 1.4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .fade-up { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Main navigation">
+    <div class="topbar-inner">
+      <a href="#welcome">Welcome</a>
+      <a href="#celebration">Celebrations</a>
+      <a href="#venues">Venues</a>
+      <a href="#invite">Aamantran</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="welcome">
+    <div class="hero-frame">
+      <p class="ganesh" lang="sa">॥ श्री गणेशाय नमः ॥</p>
+      <p class="eyebrow">A Royal Wedding Invitation</p>
+      <h1 class="names">Mayur <span class="amp">&amp;</span> Gayatri</h1>
+      <p class="hero-date">19 – 20 FEBRUARY 2027</p>
+      <p class="hero-place">BAVLA & CHIYDA</p>
+      <p class="hero-note">Ek navi sharuaat, ek sundar sambandh ane khushiona anek rang…<br />Aapni hajri aa ujavni ne vadhu yaadgaar banavshe.</p>
+      <a class="gold-button" href="#welcome-note">Explore Invitation <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="welcome-note">
+      <div class="section-inner">
+        <div class="section-heading fade-up">
+          <span class="small">With love &amp; blessings</span>
+          <h2>Aapnu Hardik Swagat Chhe</h2>
+          <div class="ornament">✦</div>
+        </div>
+        <div class="intro-card fade-up">
+          <p>Priya mitro,<br />Amara jeevan ni aa khas sharuaat na avsar par tamne prem-bharyu aamantran chhe. Mayur ane Gayatri na lagan ni khushio ma aap sau mitro sathe mali ne ujavni kariye. Tamari hajri, aashirvad ane prem amara mate sauthi moti bhet chhe. Jarur thi aavjo!</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section countdown-section">
+      <div class="section-inner">
+        <div class="section-heading fade-up">
+          <span class="small">Save the date</span>
+          <h2>A Countdown to Forever</h2>
+          <div class="ornament">✦</div>
+        </div>
+        <p class="countdown-intro fade-up">20 February 2027 <span aria-hidden="true">·</span> Our Wedding Day</p>
+        <div class="countdown-grid fade-up" aria-label="Countdown to the wedding">
+          <div class="count-box"><strong id="days">---</strong><span>Days</span></div>
+          <div class="count-box"><strong id="hours">--</strong><span>Hours</span></div>
+          <div class="count-box"><strong id="minutes">--</strong><span>Minutes</span></div>
+          <div class="count-box"><strong id="seconds">--</strong><span>Seconds</span></div>
+        </div>
+        <p class="count-caption fade-up">20 February 2027 · Saturday · 8:00 AM onwards</p>
+      </div>
+    </section>
+
+    <section class="section events" id="celebration">
+      <div class="section-inner">
+        <div class="section-heading fade-up">
+          <span class="small">Two days of joy</span>
+          <h2>Wedding Celebrations</h2>
+          <div class="ornament">✦</div>
+        </div>
+
+        <div class="day-label fade-up">
+          <div class="date"><strong>19</strong><span>FEB 2027</span></div>
+          <div><h3>Pre-Wedding Celebrations</h3><p>Friday · Bavla</p></div>
+        </div>
+        <div class="event-grid">
+          <article class="event-card">
+            <img class="event-image" src="https://riseandread6.wordpress.com/wp-content/uploads/2026/12/01_shree_ganesh_sthapana.png" alt="Shree Ganesh Sthapana ceremony" loading="eager" decoding="sync" referrerpolicy="no-referrer" fetchpriority="high" />
+            <div><h4>Shree Ganesh Sthapana</h4><p class="event-time">7:30 AM</p><p class="event-location">At Home · 10, Aneri Park Society, Bavla</p></div>
+          </article>
+          <article class="event-card">
+            <img class="event-image" src="https://riseandread6.wordpress.com/wp-content/uploads/2026/12/02_mandvo_muhurat.png" alt="Mandvo Muhurat ceremony" loading="eager" decoding="sync" referrerpolicy="no-referrer" fetchpriority="high" />
+            <div><h4>Mandvo Muhurat</h4><p class="event-time">8:15 AM</p><p class="event-location">At Home · 10, Aneri Park Society, Bavla</p></div>
+          </article>
+          <article class="event-card">
+            <img class="event-image" src="https://riseandread6.wordpress.com/wp-content/uploads/2026/12/03_mamero.png" alt="Mamero gifts and family ceremony" loading="eager" decoding="sync" referrerpolicy="no-referrer" fetchpriority="high" />
+            <div><h4>Mamero</h4><p class="event-time">10:00 AM</p><p class="event-location">Atal Community Hall, near Alok Society, Bavla</p></div>
+          </article>
+          <article class="event-card">
+            <img class="event-image" src="https://riseandread6.wordpress.com/wp-content/uploads/2026/12/04_garba_night.png" alt="Garba Night celebration" loading="eager" decoding="sync" referrerpolicy="no-referrer" fetchpriority="high" />
+            <div><h4>Garba Night</h4><p class="event-time">9:00 PM</p><p class="event-location">Atal Community Hall, near Alok Society, Bavla</p></div>
+          </article>
+        </div>
+
+        <div class="day-label fade-up">
+          <div class="date"><strong>20</strong><span>FEB 2027</span></div>
+          <div><h3>The Wedding Day</h3><p>Saturday · Chiyada</p></div>
+        </div>
+        <div class="event-grid">
+          <article class="event-card">
+            <img class="event-image" src="https://riseandread6.wordpress.com/wp-content/uploads/2026/12/05_jaan_prasthan.png" alt="Jaan Prasthan wedding procession" loading="eager" decoding="sync" referrerpolicy="no-referrer" fetchpriority="high" />
+            <div><h4>Jaan Prasthan</h4><p class="event-time">8:00 AM</p><p class="event-location">Prasthan from Bavla to Chiyada</p></div>
+          </article>
+          <article class="event-card">
+            <img class="event-image" src="https://riseandread6.wordpress.com/wp-content/uploads/2026/12/06_hastmelap.png" alt="Hastmelap wedding ceremony" loading="eager" decoding="sync" referrerpolicy="no-referrer" fetchpriority="high" />
+            <div><h4>Hastmelap</h4><p class="event-time">1:30 PM</p><p class="event-location">Prajapativas, Chiyada, Ta. Bavla, Dist. Ahmedabad</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section venue-section" id="venues">
+      <div class="section-inner">
+        <div class="section-heading fade-up">
+          <span class="small">Find your way</span>
+          <h2>Venue &amp; Directions</h2>
+          <div class="ornament">✦</div>
+        </div>
+        <div class="venue-grid">
+          <article class="venue-card fade-up">
+            <div class="venue-symbol" aria-hidden="true">⌂</div>
+            <h3>Mayur's Home</h3>
+            <p>10, Aneri Park Society,<br />Bavla, Gujarat.</p>
+            <a class="map-link" href="https://maps.app.goo.gl/3qf6UBUvBzCagFbP8?g_st=ac" target="_blank" rel="noopener noreferrer">Open Home Location ↗</a>
+          </article>
+          <article class="venue-card fade-up">
+            <div class="venue-symbol" aria-hidden="true">✧</div>
+            <h3>Atal Community Hall</h3>
+            <p>Near Alok Society,<br />Bavla, Gujarat.</p>
+            <a class="map-link" href="https://maps.app.goo.gl/YxyuXtmpP2e3KDb76?g_st=ac" target="_blank" rel="noopener noreferrer">Open Hall Location ↗</a>
+          </article>
+          <article class="venue-card fade-up" style="grid-column: 1 / -1;">
+            <div class="venue-symbol" aria-hidden="true">♛</div>
+            <h3>Wedding Venue · Chiyada</h3>
+            <p>Prajapativas, Mu. Chiyada,<br />Ta. Bavla, Dist. Ahmedabad, Gujarat.</p>
+            <a class="map-link" href="https://maps.app.goo.gl/c2kvFvgH6Jv9ToUW7?g_st=ac" target="_blank" rel="noopener noreferrer">Open Wedding Location ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="section-heading fade-up">
+          <span class="small">With blessings from our families</span>
+          <h2>Our Families</h2>
+          <div class="ornament">✦</div>
+        </div>
+        <div class="family-grid">
+          <div class="family-card fade-up">
+            <span class="label">Groom's Family</span>
+            <h3>Mayur Prajapati</h3>
+            <p>Shri Vajubhai Prajapati</p>
+            <p>Smt. Ranjanben Prajapati</p>
+            <p><em>Bavla</em></p>
+          </div>
+          <div class="family-card fade-up">
+            <span class="label">Bride's Family</span>
+            <h3>Gayatri Prajapati</h3>
+            <p>Shri Jagdishbhai Prajapati</p>
+            <p>Smt. Vinuben Prajapati</p>
+            <p><em>Chiyada</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="invite">
+      <span class="small">An invitation from</span>
+      <h2>Dosto, Tamari Raah Joishu! ❤️</h2>
+      <p>Dosto, aa be divas khushi, hasi-majak ane yaadgaar palo thi bharvana chhe. Aa ujavni tamari sathe j khas banse. Etle date save kari lejo ane jarur aavjo — tamari raah joishu!</p>
+      <div class="signature">With Love, Mayur</div>
+      <div class="contact-row">
+        <a class="outline-button" href="tel:+916353632253">Call Family</a>
+        <a class="outline-button" href="https://wa.me/916353632253" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+      <p style="margin-top:28px;font-size:.9rem;">Aamantrak: Shri Vajubhai Prajapati Parivar</p>
+    </section>
+  </main>
+  <footer>MAYUR &amp; GAYATRI · 2027</footer>
+
+  <script>
+    // Countdown to the wedding morning (India Standard Time, UTC+05:30).
+    const weddingDate = new Date('2027-02-20T08:00:00+05:30').getTime();
+    const fields = {
+      days: document.getElementById('days'),
+      hours: document.getElementById('hours'),
+      minutes: document.getElementById('minutes'),
+      seconds: document.getElementById('seconds')
+    };
+    function updateCountdown() {
+      const distance = weddingDate - Date.now();
+      if (distance <= 0) {
+        fields.days.textContent = '00';
+        fields.hours.textContent = '00';
+        fields.minutes.textContent = '00';
+        fields.seconds.textContent = '00';
+        return;
+      }
+      fields.days.textContent = Math.floor(distance / 86400000).toString();
+      fields.hours.textContent = Math.floor((distance % 86400000) / 3600000).toString().padStart(2, '0');
+      fields.minutes.textContent = Math.floor((distance % 3600000) / 60000).toString().padStart(2, '0');
+      fields.seconds.textContent = Math.floor((distance % 60000) / 1000).toString().padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Keep event artwork visible and report a readable fallback if a host blocks an image.
+    document.querySelectorAll('.event-image').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.style.display = 'none';
+        const fallback = document.createElement('div');
+        fallback.className = 'event-image-fallback';
+        fallback.textContent = img.alt;
+        img.insertAdjacentElement('afterend', fallback);
+      }, { once: true });
+    });
+
+    // Reveal sections gently as they enter the viewport.
+    const revealItems = document.querySelectorAll('.fade-up');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
